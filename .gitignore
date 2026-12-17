@@ -1,0 +1,36 @@
+
+# Database backups
+database/backups/
+*.backup
+*.dump
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Java
+*.class
+target/
+out/
+.gradle/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
