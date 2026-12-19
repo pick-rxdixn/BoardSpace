@@ -81,3 +81,33 @@
 .button-secondary:hover {
     -fx-background-color: #F1F5F9;
 }
+
+
+.status-online {
+    -fx-background-color: #E7F4EE;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 18px;
+    -fx-text-fill: #168568;
+    -fx-font-weight: bold;
+}
+
+.status-offline {
+    -fx-background-color: #FEE2E2;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 18px;
+    -fx-text-fill: #DC2626;
+    -fx-font-weight: bold;
+}
+
+.status-pending {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 18px;
+    -fx-text-fill: #64748B;
+    -fx-font-weight: bold;
+}
+
+.button:disabled {
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
