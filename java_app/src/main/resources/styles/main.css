@@ -631,3 +631,83 @@
 .game-zone-scroll .scroll-bar:vertical .thumb:hover {
     -fx-background-color: #94A3B8;
 }
+
+
+.session-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 18px;
+}
+
+.session-card:hover {
+    -fx-border-color: #A7F3D0;
+}
+
+.session-card-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.session-card-status {
+    -fx-background-color: #ECFDF5;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px 9px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #059669;
+}
+
+.session-card-customer {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.session-card-caption {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.session-card-timer {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.session-card-cost {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #059669;
+}
+
+.session-card .separator .line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* ==========================
+   SESSIONS PAGE
+   ========================== */
+
+.sessions-section-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.sessions-empty {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-padding: 24px;
+    -fx-alignment: center;
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
