@@ -690,11 +690,6 @@
     -fx-border-width: 1px 0 0 0;
 }
 
-
-/* ==========================
-   SESSIONS PAGE
-   ========================== */
-
 .sessions-section-title {
     -fx-font-size: 19px;
     -fx-font-weight: bold;
@@ -710,4 +705,74 @@
     -fx-alignment: center;
     -fx-font-size: 14px;
     -fx-text-fill: #64748B;
+}
+
+
+.library-availability-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 18px;
+}
+
+.library-availability-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.library-availability-value {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #059669;
+}
+
+.library-availability-bar {
+    -fx-accent: #059669;
+}
+
+.library-availability-bar > .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 8px;
+}
+
+.library-availability-bar > .bar {
+    -fx-background-color: #059669;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-padding: 5px;
+}
+
+/* ==========================
+   FILTER CHECKBOXES
+   ========================== */
+
+.filter-panel .check-box {
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-opacity: 1;
+}
+
+.filter-panel .check-box > .box {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 4px;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1px;
+}
+
+.filter-panel .check-box:selected > .box {
+    -fx-background-color: #059669;
+    -fx-border-color: #059669;
+}
+
+.filter-panel .check-box:selected > .box > .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.filter-panel .check-box:hover > .box {
+    -fx-border-color: #059669;
 }
