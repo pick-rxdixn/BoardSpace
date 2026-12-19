@@ -89,6 +89,11 @@ public final class MainView extends BorderPane {
                 () -> new SalesView(apiClient)
         );
 
+        navigation.register(
+                Page.REPORTS,
+                () -> new ReportsView(apiClient)
+        );
+
         sidebar = new Sidebar(
                 this::navigate
         );

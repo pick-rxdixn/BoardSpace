@@ -876,3 +876,224 @@
     -fx-text-fill: #334155;
     -fx-prompt-text-fill: #94A3B8;
 }
+
+.report-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-padding: 16px;
+}
+
+.report-section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+    -fx-wrap-text: true;
+}
+
+.report-field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.report-period-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #047857;
+    -fx-font-weight: bold;
+}
+
+.report-status {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.report-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 8px;
+}
+
+.report-chart .chart-plot-background {
+    -fx-background-color: #F8FAFC;
+}
+
+.report-chart .chart-legend {
+    -fx-background-color: transparent;
+}
+
+.report-chart .axis {
+    -fx-tick-label-fill: #64748B;
+    -fx-tick-label-font-size: 10px;
+}
+
+.report-chart .axis-label {
+    -fx-text-fill: #475569;
+}
+
+.report-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #E2E8F0;
+}
+
+.report-chart .chart-vertical-grid-lines {
+    -fx-stroke: #F1F5F9;
+}
+
+.report-chart .chart-series-line {
+    -fx-stroke-width: 2.5px;
+}
+
+.report-chart .default-color0.chart-series-line {
+    -fx-stroke: #059669;
+}
+
+.report-chart .default-color1.chart-series-line {
+    -fx-stroke: #3B82F6;
+}
+
+.report-chart .default-color2.chart-series-line {
+    -fx-stroke: #8B5CF6;
+}
+
+.report-chart .default-color0.chart-line-symbol {
+    -fx-background-color: #059669, white;
+}
+
+.report-chart .default-color1.chart-line-symbol {
+    -fx-background-color: #3B82F6, white;
+}
+
+.report-chart .default-color2.chart-line-symbol {
+    -fx-background-color: #8B5CF6, white;
+}
+
+.report-chart .default-color0.chart-pie {
+    -fx-pie-color: #059669;
+}
+
+.report-chart .default-color1.chart-pie {
+    -fx-pie-color: #3B82F6;
+}
+
+.report-chart .default-color2.chart-pie {
+    -fx-pie-color: #F59E0B;
+}
+
+.report-chart .default-color3.chart-pie {
+    -fx-pie-color: #8B5CF6;
+}
+
+.report-chart .default-color4.chart-pie {
+    -fx-pie-color: #EC4899;
+}
+
+.report-chart .default-color0.chart-legend-item-symbol {
+    -fx-background-color: #059669;
+}
+
+.report-chart .default-color1.chart-legend-item-symbol {
+    -fx-background-color: #3B82F6;
+}
+
+.report-chart .default-color2.chart-legend-item-symbol {
+    -fx-background-color: #8B5CF6;
+}
+
+.report-chart .default-color0.chart-pie-symbol {
+    -fx-background-color: #059669;
+}
+
+.report-chart .default-color1.chart-pie-symbol {
+    -fx-background-color: #3B82F6;
+}
+
+.report-chart .default-color2.chart-pie-symbol {
+    -fx-background-color: #F59E0B;
+}
+
+
+.report-chart .default-color0.chart-bar {
+    -fx-bar-fill: #059669;
+}
+
+.report-chart .default-color1.chart-bar {
+    -fx-bar-fill: #3B82F6;
+}
+
+.report-chart .default-color2.chart-bar {
+    -fx-bar-fill: #8B5CF6;
+}
+
+.report-chart .chart-bar {
+    -fx-background-radius: 4px 4px 0 0;
+    -fx-background-insets: 0;
+}
+
+.report-chart .chart-bar:hover {
+    -fx-opacity: 0.8;
+}
+
+.report-chart .chart-legend-item {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+}
+
+
+.report-progress {
+    -fx-pref-height: 14px;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.report-progress > .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 7px;
+    -fx-background-insets: 0;
+}
+
+.report-progress > .bar {
+    -fx-background-color: -fx-accent;
+    -fx-background-radius: 7px;
+    -fx-background-insets: 0;
+    -fx-padding: 6px;
+}
+
+.report-tabs {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-padding: 10px;
+    -fx-alignment: center-left;
+}
+
+.report-tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #64748B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 15px;
+    -fx-cursor: hand;
+}
+
+.report-tab:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #334155;
+}
+
+.report-tab:selected {
+    -fx-background-color: #D1FAE5;
+    -fx-border-color: #A7F3D0;
+    -fx-text-fill: #047857;
+}
+
+.report-tab:selected:hover {
+    -fx-background-color: #A7F3D0;
+}
+
+.report-tab:focused {
+    -fx-border-color: #10B981;
+}
