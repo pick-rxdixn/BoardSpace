@@ -1,0 +1,76 @@
+
+import psycopg
+
+from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
+
+from config import (
+    APP_VERSION,
+    API_TITLE,
+    API_DESCRIPTION,
+    API_PREFIX
+)
+
+from api.routers import system, dashboard
+
+from api.errors import (
+    value_error_handler,
+    validation_error_handler,
+    database_error_handler,
+    internal_error_handler
+)
+
+
+app = FastAPI(
+    title=API_TITLE,
+    description=API_DESCRIPTION,
+    version=APP_VERSION,
+    docs_url="/docs",
+    redoc_url="/redoc"
+)
+
+
+
+app.add_exception_handler(
+    ValueError,
+    value_error_handler
+)
+
+app.add_exception_handler(
+    RequestValidationError,
+    validation_error_handler
+)
+
+app.add_exception_handler(
+    psycopg.Error,
+    database_error_handler
+)
+
+app.add_exception_handler(
+    Exception,
+    internal_error_handler
+)
+
+
+
+app.include_router(
+    system.router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    dashboard.router,
+    prefix=API_PREFIX
+)
+
+
+@app.get("/", tags=["System"])
+def root():
+
+    return {
+        "application": "BoardSpace",
+        "version": APP_VERSION,
+        "status": "running",
+        "documentation": "/docs",
+        "api": API_PREFIX
+    }

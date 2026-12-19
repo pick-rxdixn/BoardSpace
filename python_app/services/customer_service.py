@@ -275,3 +275,4 @@ def get_customer_statistics(customer_id):
         raise ValueError("Клиент не найден")
 
     return result
+

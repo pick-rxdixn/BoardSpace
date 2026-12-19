@@ -19,3 +19,16 @@ DB_CONFIG = {
     "password": os.getenv("DB_PASSWORD"),
     "connect_timeout": 5
 }
+
+
+API_HOST = "127.0.0.1"
+API_PORT = 8000
+
+API_PREFIX = "/api/v1"
+
+API_TITLE = "BoardSpace API"
+
+API_DESCRIPTION = (
+    "REST API системы управления магазином "
+    "настольных игр с игровой зоной."
+)
