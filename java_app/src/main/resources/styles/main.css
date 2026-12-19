@@ -1,0 +1,83 @@
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+
+    -fx-background-color: #F5F7FA;
+
+    -fx-accent: #168568;
+    -fx-focus-color: #168568;
+    -fx-faint-focus-color: #16856820;
+}
+
+.welcome-root {
+    -fx-background-color: #FFFFFF;
+}
+
+.app-logo {
+    -fx-background-color: #168568;
+    -fx-background-radius: 22px;
+
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+
+    -fx-min-width: 90px;
+    -fx-min-height: 90px;
+
+    -fx-alignment: center;
+}
+
+.welcome-title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172334;
+}
+
+.welcome-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #64748B;
+}
+
+.status-label {
+    -fx-background-color: #E7F4EE;
+    -fx-background-radius: 8px;
+
+    -fx-padding: 10px 18px;
+
+    -fx-text-fill: #168568;
+    -fx-font-weight: bold;
+}
+
+.version-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94A3B8;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 8px;
+}
+
+.button-primary {
+    -fx-background-color: #168568;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+}
+
+.button-primary:hover {
+    -fx-background-color: #117259;
+}
+
+.button-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+    -fx-text-fill: #334155;
+    -fx-padding: 10px 20px;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #F1F5F9;
+}
