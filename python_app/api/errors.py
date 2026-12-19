@@ -6,6 +6,7 @@ import psycopg
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException
 
 
 logger = logging.getLogger("boardspace.api")
@@ -110,6 +111,34 @@ async def internal_error_handler(
             "error": {
                 "code": "INTERNAL_ERROR",
                 "message": "Внутренняя ошибка сервера"
+            }
+        }
+    )
+
+
+async def http_error_handler(
+    request: Request,
+    exc: HTTPException
+):
+
+    codes = {
+        400: "BAD_REQUEST",
+        404: "NOT_FOUND",
+        405: "METHOD_NOT_ALLOWED",
+        409: "CONFLICT"
+    }
+
+    return JSONResponse(
+        status_code=exc.status_code,
+        headers=exc.headers,
+        content={
+            "success": False,
+            "error": {
+                "code": codes.get(
+                    exc.status_code,
+                    "HTTP_ERROR"
+                ),
+                "message": str(exc.detail)
             }
         }
     )

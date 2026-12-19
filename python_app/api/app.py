@@ -3,6 +3,8 @@ import psycopg
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException
+from api.errors import http_error_handler
 
 from config import (
     APP_VERSION,
@@ -11,7 +13,12 @@ from config import (
     API_PREFIX
 )
 
-from api.routers import system, dashboard
+from api.routers import (
+    system,
+    dashboard,
+    catalog,
+    customers
+)
 
 from api.errors import (
     value_error_handler,
@@ -51,6 +58,10 @@ app.add_exception_handler(
     internal_error_handler
 )
 
+app.add_exception_handler(
+    HTTPException,
+    http_error_handler
+)
 
 
 app.include_router(
@@ -63,6 +74,15 @@ app.include_router(
     prefix=API_PREFIX
 )
 
+app.include_router(
+    catalog.router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    customers.router,
+    prefix=API_PREFIX
+)
 
 @app.get("/", tags=["System"])
 def root():
