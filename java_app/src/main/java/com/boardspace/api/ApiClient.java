@@ -152,7 +152,11 @@ public final class ApiClient {
 
                 throw new ApiException(
                         statusCode,
-                        extractErrorMessage(response.body())
+                        "HTTP " + statusCode
+                                + " | " + method
+                                + " " + path
+                                + " | "
+                                + extractErrorMessage(response.body())
                 );
             }
 

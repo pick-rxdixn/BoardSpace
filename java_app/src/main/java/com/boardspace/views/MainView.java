@@ -39,7 +39,12 @@ public final class MainView extends BorderPane {
                 new NavigationController(
                         contentArea
                 );
-
+                
+        navigation.register(
+                Page.DASHBOARD,
+                () -> new DashboardView(apiClient)
+        );
+        
         sidebar = new Sidebar(
                 this::navigate
         );
