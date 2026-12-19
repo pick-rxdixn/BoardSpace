@@ -30,6 +30,7 @@ public final class ApiClient {
         this.baseUrl = AppConfig.API_BASE_URL;
 
         this.httpClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(
                         Duration.ofSeconds(
                                 AppConfig.CONNECT_TIMEOUT
@@ -266,17 +267,29 @@ public final class ApiClient {
 
     private String extractErrorMessage(String body) {
 
+        if (body == null || body.isBlank()) {
+            return "Пустой ответ сервера";
+        }
+
         try {
 
             JsonNode result = objectMapper.readTree(body);
 
             if (result == null) {
-                return "Пустой ответ сервера";
+                return body;
             }
 
-            JsonNode message = result
-                    .path("error")
-                    .path("message");
+            JsonNode error = result.path("error");
+
+            if (error.isTextual()) {
+                return error.asText();
+            }
+
+            if (error.path("message").isTextual()) {
+                return error.path("message").asText();
+            }
+
+            JsonNode message = result.path("message");
 
             if (message.isTextual()) {
                 return message.asText();
@@ -290,16 +303,27 @@ public final class ApiClient {
 
             if (detail.isArray() && !detail.isEmpty()) {
 
-                return detail.get(0)
-                        .path("msg")
-                        .asText("Некорректные данные");
+                StringJoiner errors = new StringJoiner("; ");
+
+                for (JsonNode item : detail) {
+                    errors.add(
+                            item.path("msg").asText(item.toString())
+                    );
+                }
+
+                return errors.toString();
+            }
+
+            if (detail.isObject()) {
+                return detail.toString();
             }
 
         } catch (IOException ignored) {
         }
 
-        return "Сервер вернул ошибку";
+        return body;
     }
+
 
     private String buildPath(
             String path,
