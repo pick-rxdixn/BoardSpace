@@ -50,6 +50,11 @@ public final class MainView extends BorderPane {
                 () -> new CatalogView(apiClient)
         );
 
+        navigation.register(
+                Page.CUSTOMERS,
+                () -> new CustomersView(apiClient)
+        );
+
         sidebar = new Sidebar(
                 this::navigate
         );
