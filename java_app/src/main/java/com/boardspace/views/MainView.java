@@ -6,6 +6,7 @@ import com.boardspace.components.Sidebar;
 import com.boardspace.controllers.NavigationController;
 import com.boardspace.views.BookingsView;
 import com.boardspace.views.SessionsView;
+import com.boardspace.views.CheckoutView;
 import com.boardspace.views.PlayLibraryView;
 import com.boardspace.models.Page;
 import com.boardspace.services.SystemService;
@@ -76,6 +77,16 @@ public final class MainView extends BorderPane {
         navigation.register(
                 Page.PLAY_LIBRARY,
                 () -> new PlayLibraryView(apiClient)
+        );
+
+        navigation.register(
+                Page.CHECKOUT,
+                () -> new CheckoutView(apiClient)
+        );
+
+        navigation.register(
+                Page.SALES,
+                () -> new SalesView(apiClient)
         );
 
         sidebar = new Sidebar(
