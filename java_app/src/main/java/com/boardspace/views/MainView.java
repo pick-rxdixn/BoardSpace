@@ -4,6 +4,7 @@ import com.boardspace.api.ApiClient;
 import com.boardspace.components.Header;
 import com.boardspace.components.Sidebar;
 import com.boardspace.controllers.NavigationController;
+import com.boardspace.views.BookingsView;
 import com.boardspace.models.Page;
 import com.boardspace.services.SystemService;
 
@@ -58,6 +59,11 @@ public final class MainView extends BorderPane {
         navigation.register(
                 Page.GAME_ZONE,
                 () -> new GameZoneView(apiClient)
+        );
+        
+        navigation.register(
+                Page.BOOKINGS,
+                () -> new BookingsView(apiClient)
         );
 
         sidebar = new Sidebar(

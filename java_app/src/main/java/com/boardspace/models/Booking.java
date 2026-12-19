@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 
 public record Booking(
 
@@ -17,10 +18,10 @@ public record Booking(
         int tableId,
 
         @JsonProperty("start_at")
-        OffsetDateTime startAt,
+        String startAt,
 
         @JsonProperty("end_at")
-        OffsetDateTime endAt,
+        String endAt,
 
         @JsonProperty("guest_count")
         int guestCount,
@@ -30,7 +31,7 @@ public record Booking(
         String notes,
 
         @JsonProperty("created_at")
-        OffsetDateTime createdAt,
+        String createdAt,
 
         @JsonProperty("customer_name")
         String customerName,
@@ -51,36 +52,116 @@ public record Booking(
 
 ) {
 
-    public String getStatusLabel() {
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern(
+                    "dd.MM.yyyy HH:mm"
+            );
 
-        if (status == null) {
-            return "Неизвестно";
-        }
+    public OffsetDateTime getStartDateTime() {
 
-        return switch (status) {
+        return OffsetDateTime.parse(startAt);
+    }
 
-            case "confirmed" ->
-                    endAt != null
-                            && !endAt.isAfter(OffsetDateTime.now())
-                            ? "Просрочено"
-                            : "Подтверждено";
+    public OffsetDateTime getEndDateTime() {
 
-            case "completed" -> "Завершено";
+        return OffsetDateTime.parse(endAt);
+    }
 
-            case "cancelled" -> "Отменено";
+    public String getFormattedStart() {
 
-            default -> "Неизвестно";
-        };
+        return getStartDateTime().format(FORMATTER);
+    }
+
+    public String getFormattedEnd() {
+
+        return getEndDateTime().format(FORMATTER);
     }
 
     public boolean isConfirmed() {
+
         return "confirmed".equals(status);
+    }
+
+    public boolean isCompleted() {
+
+        return "completed".equals(status);
+    }
+
+    public boolean isCancelled() {
+
+        return "cancelled".equals(status);
+    }
+
+    public boolean isExpired() {
+
+        return isConfirmed()
+                && !getEndDateTime().isAfter(
+                        OffsetDateTime.now()
+                );
     }
 
     public boolean isUpcoming() {
 
         return isConfirmed()
-                && startAt != null
-                && startAt.isAfter(OffsetDateTime.now());
+                && getStartDateTime().isAfter(
+                        OffsetDateTime.now()
+                );
+    }
+
+    public boolean isCurrent() {
+
+        OffsetDateTime now = OffsetDateTime.now();
+
+        return isConfirmed()
+                && !getStartDateTime().isAfter(now)
+                && getEndDateTime().isAfter(now);
+    }
+
+    public String getStatusLabel() {
+
+        if (isCancelled()) {
+            return "Отменено";
+        }
+
+        if (isCompleted()) {
+            return "Завершено";
+        }
+
+        if (isExpired()) {
+            return "Просрочено";
+        }
+
+        if (isCurrent()) {
+            return "Текущее";
+        }
+
+        if (isUpcoming()) {
+            return "Предстоящее";
+        }
+
+        if (isConfirmed()) {
+            return "Подтверждено";
+        }
+
+        return status;
+    }
+
+    public String getTableLabel() {
+
+        return "Стол №" + tableNumber;
+    }
+
+    public String getNotesLabel() {
+
+        return notes == null || notes.isBlank()
+                ? "—"
+                : notes;
+    }
+
+    @Override
+    public String toString() {
+
+        return "Бронирование №" + id
+                + " — " + customerName;
     }
 }
