@@ -17,7 +17,9 @@ from api.routers import (
     system,
     dashboard,
     catalog,
-    customers
+    customers,
+    tables,
+    bookings
 )
 
 from api.errors import (
@@ -81,6 +83,16 @@ app.include_router(
 
 app.include_router(
     customers.router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    tables.router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    bookings.router,
     prefix=API_PREFIX
 )
 
