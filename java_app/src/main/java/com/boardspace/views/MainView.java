@@ -55,6 +55,11 @@ public final class MainView extends BorderPane {
                 () -> new CustomersView(apiClient)
         );
 
+        navigation.register(
+                Page.GAME_ZONE,
+                () -> new GameZoneView(apiClient)
+        );
+
         sidebar = new Sidebar(
                 this::navigate
         );
