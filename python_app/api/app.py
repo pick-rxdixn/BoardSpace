@@ -21,7 +21,9 @@ from api.routers import (
     tables,
     bookings,
     sessions,
-    play_library
+    play_library,
+    sales,
+    reports
 )
 
 from api.errors import (
@@ -105,6 +107,16 @@ app.include_router(
 
 app.include_router(
     play_library.router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    sales.router,
+    prefix=API_PREFIX
+)
+
+app.include_router(
+    reports.router,
     prefix=API_PREFIX
 )
 
